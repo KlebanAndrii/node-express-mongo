@@ -1,0 +1,264 @@
+EXPRESS.JS CHEAT SHEET
+======================
+
+BASICS
+------
+
+req  - request object (data from client)
+res  - response object (what server sends back)
+
+
+MIDDLEWARE & PARSERS
+-------------------
+
+app.use(express.json())
+--------------------
+Parses JSON body.
+Required for POST / PUT / PATCH with JSON.
+
+Without it:
+req.body === undefined
+
+
+app.use(express.urlencoded({ extended: true }))
+------------------------------------------------
+Parses form data (HTML forms).
+
+Used when:
+Content-Type: application/x-www-form-urlencoded
+
+extended: true
+- allows nested objects
+- modern and recommended
+
+
+app.use(...)
+------------
+Registers middleware.
+
+Examples:
+- body parsers
+- static files
+- routers
+- custom middleware
+
+Executed in order!
+
+
+ROUTING (HTTP METHODS)
+---------------------
+
+app.get(path, handler)
+----------------------
+Handle GET requests.
+Used for:
+- reading data
+- pages
+- fetching resources
+
+
+app.post(path, handler)
+-----------------------
+Handle POST requests.
+Used for:
+- create data
+- signup
+- login
+
+Reads data from req.body
+
+
+app.put(path, handler)
+----------------------
+Handle PUT requests.
+Used for:
+- full update of resource
+
+Example:
+PUT /users/:id
+
+
+app.delete(path, handler)
+-------------------------
+Handle DELETE requests.
+Used for:
+- deleting resource
+
+Example:
+DELETE /users/:id
+
+
+RESPONSES
+---------
+
+res.send(data)
+--------------
+Universal response.
+Can send:
+- string
+- number
+- object
+- array
+
+Automatically sets Content-Type.
+
+
+res.json(data)
+--------------
+Sends JSON response.
+Automatically:
+- JSON.stringify
+- Content-Type: application/json
+
+Best for APIs.
+
+
+APP CONFIGURATION
+-----------------
+
+app.set(key, value)
+-------------------
+Sets application settings.
+
+Examples:
+app.set('view engine', 'hbs');
+app.set('views', './views');
+
+
+app.engine(ext, engineFn)
+-------------------------
+Registers template engine.
+
+Used with express-handlebars.
+
+Example:
+app.engine('hbs', hbs.engine({...}));
+
+
+TEMPLATE ENGINE
+---------------
+
+express-handlebars
+------------------
+Template engine for server-side rendering.
+
+Used when:
+- HTML pages
+- MVC pattern
+
+Not used for pure REST APIs.
+
+
+STATIC FILES
+------------
+
+app.use(express.static(path))
+-----------------------------
+Serves static files:
+- CSS
+- JS
+- images
+
+Example:
+app.use(express.static('public'));
+
+URL:
+http://localhost:3000/style.css
+
+
+SERVER
+------
+
+app.listen(port, callback)
+--------------------------
+Starts HTTP server.
+
+Example:
+app.listen(3000, () => {
+  console.log('Server started');
+});
+
+
+REQUEST OBJECT (req)
+--------------------
+
+req.params
+-----------
+URL parameters.
+Example:
+GET /users/10
+req.params = { id: '10' }
+
+
+req.query
+----------
+Query string.
+Example:
+GET /users?page=2
+req.query = { page: '2' }
+
+
+req.body
+--------
+Request body.
+Used in POST / PUT.
+
+----------
+🔹 User id
+GET /users/42
+req.params = { id: '42' }
+req.query = {}
+req.body = {}
+
+🔹 User filter
+GET /users?role=admin&active=true
+req.params = {}
+req.query = { role: 'admin', active: 'true' }
+req.body = {}
+
+🔹 Registration (signup)
+POST /users/signup
+Body:
+
+{
+  "email": "a@mail.com",
+  "password": "123"
+}
+req.params = {}
+req.query = {}
+req.body = { email, password }
+
+
+RESPONSE OBJECT (res)
+---------------------
+
+res.status(code)
+----------------
+Sets HTTP status code.
+
+Example:
+res.status(201).json(user);
+
+
+res.end()
+---------
+Ends response without body.
+Often used with 204 status.
+
+
+BEST PRACTICES
+--------------
+
+- Use res.json() for APIs
+- Use express.json() always
+- Order of app.use() matters
+- Do not use fs Sync in Express
+- Separate routes, controllers, services
+
+
+MENTAL MODEL
+------------
+
+Client -> req -> middleware -> controller -> res -> client
+
+

@@ -1,0 +1,180 @@
+NODE.JS FS CHEAT SHEET
+===================
+
+1) fs.readFile — read file (async)
+--------------------------------
+Reads a file without blocking the server.
+
+Example:
+fs.readFile('./data/users.json', 'utf-8', (err, data) => {
+  if (err) {
+    console.error(err);
+    return;
+  }
+  const users = JSON.parse(data);
+  console.log(users);
+});
+
+Notes:
+- 'utf-8' → otherwise you get a Buffer
+- data → string
+- JSON → use JSON.parse
+
+
+2) fs.readFileSync — synchronous read
+-------------------------------------
+const data = fs.readFileSync('./data/users.json', 'utf-8');
+const users = JSON.parse(data);
+
+Notes:
+- Blocks Node.js event loop
+- OK for learning / scripts
+- BAD for Express / servers
+
+
+3) fs.writeFile — overwrite file (async)
+----------------------------------------
+Creates file if it does not exist.
+Completely overwrites if it exists.
+
+const users = [{ id: 1, name: 'Andrii' }];
+
+fs.writeFile(
+  './data/users.json',
+  JSON.stringify(users, null, 2),
+  (err) => {
+    if (err) console.error(err);
+  }
+);
+
+
+4) fs.writeFileSync
+-------------------
+fs.writeFileSync(
+  './data/users.json',
+  JSON.stringify(users, null, 2),
+);
+
+Notes:
+- Blocks event loop
+- Avoid in servers
+
+
+5) fs.appendFile — append to file
+---------------------------------
+Used for:
+- logs
+- audit files
+
+fs.appendFile('./logs/app.log', 'User logged in\n', (err) => {
+  if (err) console.error(err);
+});
+
+WARNING:
+- NOT for JSON (breaks structure)
+
+
+6) fs.mkdir — create folder
+---------------------------
+fs.mkdir('./data', { recursive: true }, (err) => {
+  if (err) console.error(err);
+});
+
+Notes:
+- recursive: true → creates nested folders
+- Does not crash if folder already exists
+
+
+7) fs.readdir — read folder contents
+------------------------------------
+fs.readdir('./data', (err, files) => {
+  if (err) return console.error(err);
+  console.log(files);
+});
+
+Example result:
+['users.json', 'orders.json']
+
+
+8) fs.rm — delete file or folder
+--------------------------------
+Delete folder:
+fs.rm('./temp', { recursive: true, force: true }, (err) => {
+  if (err) console.error(err);
+});
+
+
+9) fs.unlink — delete file
+--------------------------
+fs.unlink('./data/users.json', (err) => {
+  if (err) console.error(err);
+});
+
+Notes:
+- File only (not folders)
+
+
+10) fs.rename — rename or move file
+-----------------------------------
+Rename:
+fs.rename('./data/users.json', './data/users_old.json', (err) => {
+  if (err) console.error(err);
+});
+
+Move:
+fs.rename('./a.txt', './backup/a.txt', cb);
+
+
+RECOMMENDATION
+--------------
+For real projects use:
+const fs = require('fs/promises');
+with async/await + try/catch
+
+
+
+
+
+// {
+//   "singleQuote": true,
+//   "endOfLine": "auto"
+// }
+
+
+
+
+
+
+
+
+
+// {
+//   "dependencies": {
+//     "express": "^5.2.1",
+//     "express-handlebars": "^8.0.4",
+//     "mongoose": "^9.1.5",
+//     "uuid": "^13.0.0"
+//   },
+//   "devDependencies": {
+//     "eslint": "^8.57.1",
+//     "eslint-config-airbnb-base": "^15.0.0",
+//     "eslint-config-prettier": "^10.1.8",
+//     "eslint-import-resolver-node": "^0.3.9",
+//     "eslint-plugin-import": "^2.32.0",
+//     "eslint-plugin-n": "^17.23.2",
+//     "eslint-plugin-prettier": "^5.5.5",
+//     "eslint-plugin-promise": "^7.2.1",
+//     "husky": "^9.0.0",
+//     "lint-staged": "^15.0.0",
+//     "nodemon": "^3.1.11",
+//     "prettier": "^3.8.1"
+//   },
+//   "lint-staged": {
+//     "*.{js,jsx}": [
+//       "eslint"
+//     ]
+//   },
+//   "scripts": {
+//     "dev": "nodemon"
+//   }
+// }

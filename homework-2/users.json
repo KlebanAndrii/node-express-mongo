@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Bob",
+    "age": 22,
+    "password": "bob22"
+  },
+  {
+    "name": "Alice",
+    "age": 26,
+    "password": "alice26"
+  },
+  {
+    "name": "Charlie",
+    "age": 54,
+    "password": "charlie54"
+  },
+  {
+    "name": "Diana",
+    "age": 32,
+    "password": "diana32"
+  },
+  {
+    "name": "Ethan",
+    "age": 66,
+    "password": "ethan66"
+  },
+  {
+    "name": "Fiona",
+    "age": 38,
+    "password": "fiona38"
+  },
+  {
+    "name": "George",
+    "age": 72,
+    "password": "george72"
+  },
+  {
+    "name": "Andriii",
+    "age": 42,
+    "password": "andrii42"
+  }
+]

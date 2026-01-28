@@ -1,0 +1,91 @@
+{
+  "env": {
+    "node": true,
+    "es2021": true
+  },
+
+  "extends": ["airbnb-base", "plugin:n/recommended", "plugin:prettier/recommended"],
+
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "script"
+  },
+
+  "rules": {
+    /* ===== Node / Backend realities ===== */
+    "no-console": "off",
+    "consistent-return": "off",
+    "n/no-process-exit": "off",
+    "require-await": "off",
+
+    /* ===== Mongoose / Express ===== */
+    "prefer-arrow-callback": "off",
+    "func-names": "off",
+
+    /* ===== Underscore (Mongo, Mongoose) ===== */
+    "no-underscore-dangle": [
+      "error",
+      {
+        "allow": ["_id", "__v", "_handleErrors", "_notFoundHandler", "_mongooseConnector"],
+        "allowAfterThis": true
+      }
+    ],
+
+    /* ===== Variables ===== */
+    "no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_"
+      }
+    ],
+
+    /* ===== Imports ===== */
+    "import/extensions": [
+      "error",
+      "ignorePackages",
+      {
+        "js": "never",
+        "json": "always"
+      }
+    ],
+    "import/no-extraneous-dependencies": "off",
+    "import/prefer-default-export": "off",
+
+    /* ===== Style ===== */
+    "curly": ["error", "all"],
+    "comma-dangle": [
+      "error",
+      {
+        "arrays": "always-multiline",
+        "objects": "always-multiline",
+        "imports": "always-multiline",
+        "exports": "always-multiline",
+        "functions": "never"
+      }
+    ],
+    "quotes": ["error", "single", { "avoidEscape": true }],
+    "semi": ["error", "always"],
+
+    /* ===== Prettier controls formatting ===== */
+    "prettier/prettier": [
+      "error",
+      {
+        "singleQuote": true,
+        "semi": true,
+        "endOfLine": "lf"
+      }
+    ]
+  },
+
+  "settings": {
+    "node": {
+      "version": ">=18.0.0"
+    },
+    "import/resolver": {
+      "node": {
+        "extensions": [".js", ".json"]
+      }
+    }
+  }
+}
