@@ -42,7 +42,7 @@ userSchema.virtual('fullInfo').get(function getFullInfo() {
   return `${this.name} - ${this.email}`;
 });
 
-// ✅ ПРАВИЛЬНО - Хешувати пароль перед збереженням
+// Хешувати пароль перед збереженням
 userSchema.pre('save', async function () {
   // Якщо пароль не змінювався - пропустити
   if (!this.isModified('password')) {
