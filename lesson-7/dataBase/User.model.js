@@ -1,0 +1,38 @@
+const { Schema, model } = require('mongoose');
+
+const { DataBaseTablesEnum, UserRolesEnum } = require('../constants');
+
+const userSchema = new Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+    },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+    },
+    password: {
+      type: String,
+      required: true,
+      select: false,
+    },
+    age: {
+      type: Number,
+      default: 15,
+    },
+    role: {
+      type: String,
+      enum: Object.values(UserRolesEnum),
+      default: UserRolesEnum.USER,
+    },
+  },
+  { timestamps: true, toObject: { virtuals: true }, toJSON: { virtuals: true } }
+);
+
+userSchema.virtual('fullInfo').get(function getFullInfo() {
+  return `${this.name} - ${this.email}`;
+});
+
+module.exports = model(DataBaseTablesEnum.USER, userSchema);

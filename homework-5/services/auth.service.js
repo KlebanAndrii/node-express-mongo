@@ -9,7 +9,6 @@ const generateToken = (user) => {
     role: user.role,
     tokenVersion: user.tokenVersion || 0,
   };
-
   return jwt.sign(payload, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRES_IN || '7d',
   });
@@ -25,7 +24,6 @@ const verifyToken = (token) => {
     if (error.name === 'JsonWebTokenError') {
       throwHttpError('INVALID_TOKEN');
     }
-
     throw error;
   }
 };
@@ -42,7 +40,6 @@ const login = async (email, password) => {
   if (!user || !(await user.comparePassword(password))) {
     throwHttpError('INVALID_CREDENTIALS');
   }
-
   const token = generateToken(user);
   return { user, token };
 };
